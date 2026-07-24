@@ -1,0 +1,27 @@
+# Dependencies & build
+node_modules/
+unpackage/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.sample
+!.env.example
+.idea/
+.vscode/
+*.local
+*.zip
+
+# FastAdmin / PHP
+api/runtime/
+api/.env
+api/public/uploads/
+api/node_modules/
+api/public/face.zip
+
+# OS / temp
+Thumbs.db
+Desktop.ini
+*.swp
+*~

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <title>寻妆 · 博主入驻</title>
+    <link rel="stylesheet" href="./css/app.css" />
+    <link rel="stylesheet" href="./css/creatorApply.css" />
+    <script src="https://res.wx.qq.com/open/libs/weixin-js-sdk/1.6.0/weixin-js-sdk.js"></script>
+  </head>
+  <body>
+    <div class="shell apply-shell">
+      <div class="topbar">
+        <div class="brand">寻妆</div>
+        <div class="tag">博主入驻</div>
+      </div>
+
+      <form id="applyForm" class="apply-form">
+        <section class="panel apply-photo">
+          <div class="preview-wrap apply-preview" id="previewWrap">
+            <div class="preview-inner">
+              <canvas id="preview" aria-label="参考照预览"></canvas>
+              <div class="upload-hint" id="uploadHint">
+                <button class="upload-hit" id="uploadHit" type="button" aria-label="从相册选择照片">
+                  <div class="upload-hint-icon" aria-hidden="true"></div>
+                  <strong>上传清晰正面照</strong>
+                  <span>点击选择照片，或<button class="text-link" id="hintCameraBtn" type="button">拍照上传</button></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="upload-actions" id="uploadActions">
+            <button class="btn btn-ghost" id="pickBtn" type="button">相册选取</button>
+            <button class="btn btn-primary" id="cameraBtn" type="button">拍照</button>
+          </div>
+
+          <input class="hidden-input" id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" />
+          <input class="hidden-input" id="cameraInput" type="file" accept="image/*" capture="user" />
+          <div id="featurePanel" class="feature-panel" hidden></div>
+        </section>
+
+        <section class="panel apply-fields">
+          <label class="field">
+            <span>博主名称</span>
+            <input id="nameInput" required maxlength="60" />
+          </label>
+          <label class="field">
+            <span>联系邮箱</span>
+            <input id="emailInput" required type="email" maxlength="320" />
+          </label>
+          <label class="field">
+            <span>抖音主页</span>
+            <input id="douyinInput" required inputmode="url" placeholder="https://www.douyin.com/user/..." />
+          </label>
+          <label class="field">
+            <span>代表教程</span>
+            <input id="tutorialInput" inputmode="url" placeholder="选填" />
+          </label>
+          <label class="field">
+            <span>妆容风格</span>
+            <input id="styleInput" maxlength="60" placeholder="选填" />
+          </label>
+          <label class="field">
+            <span>参考提示</span>
+            <input id="tipInput" maxlength="255" placeholder="选填" />
+          </label>
+
+          <label class="consent-field">
+            <input id="consentInput" type="checkbox" />
+            <span>确认本人为该主页博主或已获授权，同意将照片及面部特征用于公开相似匹配。</span>
+          </label>
+
+          <div id="formError" class="notice notice-error" hidden></div>
+
+          <div class="form-actions">
+            <button class="btn btn-ghost" id="cancelBtn" type="button">取消</button>
+            <button class="btn btn-primary" id="submitBtn" type="submit" disabled>提交审核</button>
+          </div>
+        </section>
+      </form>
+
+      <div id="successView" class="panel apply-success" hidden>
+        <div class="success-icon">✓</div>
+        <h2>申请已提交</h2>
+        <p>审核通过后将加入公开匹配库。</p>
+        <button class="btn btn-primary success-home-btn" id="successHomeBtn" type="button">返回首页</button>
+      </div>
+    </div>
+
+    <script type="module" src="./js/creatorApply.js"></script>
+  </body>
+</html>

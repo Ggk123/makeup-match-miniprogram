@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <title>寻妆 · 本机分析</title>
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="analyze-hero" id="analyzeHero">
+        <div class="hero-scene" aria-hidden="true">
+          <div class="hero-cloud hero-cloud-a"></div>
+          <div class="hero-cloud hero-cloud-b"></div>
+          <div class="hero-hill"></div>
+        </div>
+        <div class="hero-float">
+          <div class="hero-copy">
+            <p class="eyebrow">寻妆 · 本机分析</p>
+            <h1>不评价颜值，只推荐适合。</h1>
+            <div class="hero-tags">
+              <span class="hero-tag">照片仅本机处理</span>
+              <span class="hero-tag">只推荐适合</span>
+            </div>
+          </div>
+          <div class="hero-mascot" aria-hidden="true"></div>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="panel photo-panel">
+          <div class="preview-wrap" id="previewWrap">
+            <div class="preview-inner">
+              <canvas id="preview" aria-label="分析预览"></canvas>
+              <div class="upload-hint" id="uploadHint">
+                <button class="upload-hit" id="uploadHit" type="button" aria-label="从相册选择照片">
+                  <div class="upload-hint-icon" aria-hidden="true"></div>
+                  <strong>上传清晰正面照</strong>
+                  <span>点击选择照片，或<button class="text-link" id="hintCameraBtn" type="button">拍照上传</button></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="upload-actions" id="uploadActions">
+            <button class="btn btn-ghost" id="pickBtn" type="button">相册选取</button>
+            <button class="btn btn-primary" id="cameraBtn" type="button">拍照</button>
+            <button class="btn btn-ghost" id="runBtn" type="button" disabled hidden>重新分析</button>
+            <span class="meta" id="fileMeta"></span>
+          </div>
+          <input class="hidden-input" id="fileInput" type="file" accept="image/*" />
+          <input
+            class="hidden-input"
+            id="cameraInput"
+            type="file"
+            accept="image/*"
+            capture="user"
+          />
+        </section>
+
+        <aside class="panel side" aria-live="polite">
+          <div class="title-row">
+            <div>
+              <p class="eyebrow">寻妆 / 结构参考</p>
+              <h2>正在为你寻找接近的妆容</h2>
+            </div>
+            <span class="status" id="statusBadge" hidden></span>
+          </div>
+
+          <div id="panelBody">
+            <p class="empty">上传正面照后，我会在本机完成结构分析，并为你寻找更适合自己的妆容参考。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

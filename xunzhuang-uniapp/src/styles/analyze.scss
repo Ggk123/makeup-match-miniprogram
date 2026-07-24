@@ -1,0 +1,46 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f3e4 0%, #fff8f1 100%);
+}
+
+.fallback {
+  padding: 80rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  align-items: center;
+  text-align: center;
+}
+
+.fallback-icon {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(145deg, #ffd5c2, #eef6ea);
+  margin-bottom: 12rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #2f2a26;
+}
+
+.tip {
+  font-size: 26rpx;
+  color: #8b8176;
+  line-height: 1.6;
+}
+
+.retry {
+  margin-top: 24rpx;
+  width: 100%;
+  max-width: 480rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #8fb887, #6f9468);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+}

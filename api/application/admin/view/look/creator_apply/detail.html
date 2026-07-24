@@ -1,0 +1,94 @@
+<style>
+    .apply-detail .photo-preview {
+        max-width: 220px;
+        max-height: 220px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+    }
+    .apply-detail .metric-list {
+        margin: 0;
+        padding-left: 18px;
+    }
+    .apply-detail .review-actions {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid #eee;
+    }
+</style>
+
+<div class="apply-detail">
+    <table class="table table-striped">
+        <tbody>
+        <tr><th width="120">申请 ID</th><td>{$row.id}</td></tr>
+        <tr><th>博主名称</th><td>{$row.name|htmlentities}</td></tr>
+        <tr><th>联系邮箱</th><td>{$row.contact_email|htmlentities}</td></tr>
+        <tr><th>抖音主页</th><td><a href="{$row.douyin_url|htmlentities}" target="_blank" rel="noopener">{$row.douyin_url|htmlentities}</a></td></tr>
+        <tr><th>代表教程</th><td>{if $row.tutorial_url}<a href="{$row.tutorial_url|htmlentities}" target="_blank" rel="noopener">{$row.tutorial_url|htmlentities}</a>{else/}-{/if}</td></tr>
+        <tr><th>妆容风格</th><td>{$row.style|default='-'|htmlentities}</td></tr>
+        <tr><th>参考提示</th><td>{$row.tip|default='-'|htmlentities}</td></tr>
+        <tr><th>审核状态</th><td>{$row.status_text|htmlentities}</td></tr>
+        <tr><th>拒绝原因</th><td>{$row.review_note|default='-'|htmlentities}</td></tr>
+        <tr><th>提交 IP</th><td>{$row.client_ip|htmlentities}</td></tr>
+        <tr><th>授权版本</th><td>{$row.consent_version|htmlentities}</td></tr>
+        <tr><th>申请时间</th><td>{$row.createtime|datetime}</td></tr>
+        <tr><th>更新时间</th><td>{$row.updatetime|datetime}</td></tr>
+        <tr>
+            <th>参考照</th>
+            <td>
+                {if $row.photo_url}
+                <a href="{$row.photo_url|htmlentities}" target="_blank" rel="noopener">
+                    <img class="photo-preview" src="{$row.photo_url|htmlentities}" alt="参考照" />
+                </a>
+                {else/}-{/if}
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    {if $featureRows}
+    <h4>9 项面部结构数据</h4>
+    <table class="table table-bordered table-condensed">
+        <thead>
+        <tr><th>指标</th><th>数值</th></tr>
+        </thead>
+        <tbody>
+        {volist name="featureRows" id="item"}
+        <tr>
+            <td>{$item.label}</td>
+            <td>{$item.value}</td>
+        </tr>
+        {/volist}
+        </tbody>
+    </table>
+    {/if}
+
+    {if $qualityMetrics}
+    <h4>质量指标</h4>
+    <ul class="metric-list">
+        {if isset($qualityMetrics.averageLuminance)}
+        <li>环境亮度：{$qualityMetrics.averageLuminance}</li>
+        {/if}
+        {if isset($qualityMetrics.pose)}
+        <li>姿态：yaw {$qualityMetrics.pose.yaw|default='-'} / pitch {$qualityMetrics.pose.pitch|default='-'} / roll {$qualityMetrics.pose.roll|default='-'}</li>
+        {/if}
+    </ul>
+    {/if}
+
+    {if $row.status == 'pending'}
+    <div class="review-actions" data-ids="{$ids}">
+        <div class="form-group">
+            <label>拒绝原因（仅拒绝时填写）</label>
+            <textarea class="form-control" id="review-note" rows="3" maxlength="255" placeholder="例如：参考照不清晰、非本人正脸等"></textarea>
+        </div>
+        <button type="button" class="btn btn-success btn-approve"><i class="fa fa-check"></i> 通过并入库</button>
+        <button type="button" class="btn btn-danger btn-reject"><i class="fa fa-times"></i> 拒绝申请</button>
+    </div>
+    {/if}
+</div>
+
+<div class="hide layer-footer">
+    <label class="control-label col-xs-12 col-sm-2"></label>
+    <div class="col-xs-12 col-sm-8">
+        <button type="reset" class="btn btn-primary btn-embossed btn-close" onclick="Layer.closeAll();">{:__('Close')}</button>
+    </div>
+</div>

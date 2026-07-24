@@ -1,0 +1,47 @@
+{
+  "name": "寻妆-uniapp",
+  "appid": "__UNI__XUNZHUANG01",
+  "description": "不评价颜值，只推荐适合。",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "wxa91b059315470fdc",
+    "setting": {
+      "urlCheck": true,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "libVersion": "3.5.5",
+    "optimization": {
+      "subPackages": true
+    }
+  },
+  "mp-toutiao": {
+    "appid": "",
+    "setting": {
+      "urlCheck": true,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "寻妆",
+    "router": {
+      "mode": "hash",
+      "base": "/app/"
+    },
+    "devServer": {
+      "port": 5173,
+      "https": false
+    },
+    "optimization": {
+      "treeShaking": {
+        "enable": true
+      }
+    }
+  },
+  "vueVersion": "3"
+}

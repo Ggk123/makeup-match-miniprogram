@@ -1,0 +1,34 @@
+$cream: #fff8f1;
+$cream-deep: #f3ebe0;
+$peach: #ffd5c2;
+$peach-deep: #f0a58e;
+$matcha: #9cb894;
+$matcha-deep: #6f9468;
+$honey: #f3d48b;
+$ink: #3a3229;
+$muted: #8b8176;
+$card: #ffffff;
+$border: #efe4d8;
+$soft-rose: #f6c7c0;
+$shadow-card: 0 12rpx 40rpx rgba(90, 70, 50, 0.06);
+$radius-card: 32rpx;
+$radius-pill: 999rpx;
+
+/* 兼容原 wxss 变量写法 */
+page {
+  --cream: #{$cream};
+  --cream-deep: #{$cream-deep};
+  --peach: #{$peach};
+  --peach-deep: #{$peach-deep};
+  --matcha: #{$matcha};
+  --matcha-deep: #{$matcha-deep};
+  --honey: #{$honey};
+  --ink: #{$ink};
+  --muted: #{$muted};
+  --card: #{$card};
+  --border: #{$border};
+  --soft-rose: #{$soft-rose};
+  --shadow-card: #{$shadow-card};
+  --radius-card: #{$radius-card};
+  --radius-pill: #{$radius-pill};
+}

@@ -1,0 +1,71 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "寻妆",
+        "navigationBarBackgroundColor": "#FFF8F1"
+      }
+    },
+    {
+      "path": "pages/analyze/analyze",
+      "style": {
+        "navigationBarTitleText": "本机分析",
+        "navigationBarBackgroundColor": "#FFF8F1"
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationBarBackgroundColor": "#FFF8F1"
+      }
+    },
+    {
+      "path": "pages/creator-apply/creator-apply",
+      "style": {
+        "navigationBarTitleText": "博主入驻",
+        "navigationBarBackgroundColor": "#FFF8F1"
+      }
+    },
+    {
+      "path": "pages/webview/webview",
+      "style": {
+        "navigationBarTitleText": "详情",
+        "navigationBarBackgroundColor": "#FFF8F1"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "寻妆",
+    "navigationBarBackgroundColor": "#FFF8F1",
+    "backgroundColor": "#FFF8F1"
+  },
+  "tabBar": {
+    "color": "#8B8176",
+    "selectedColor": "#6F9468",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tab/tab-home.png",
+        "selectedIconPath": "static/tab/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/analyze/analyze",
+        "text": "分析",
+        "iconPath": "static/tab/tab-scan.png",
+        "selectedIconPath": "static/tab/tab-scan-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "static/tab/tab-mine.png",
+        "selectedIconPath": "static/tab/tab-mine-active.png"
+      }
+    ]
+  }
+}
